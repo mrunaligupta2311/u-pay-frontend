@@ -1625,12 +1625,12 @@ export default function AuthPage() {
             </>
           )}
 
-          {(step === "details" || step === "login-email") && (
+          {(["details", "otp", "phone", "entry-pin", "transaction-pin", "login-email"].includes(step)) && (
             <div className="onboarding-auth-switch">
               <span>
-                {step === "details"
-                  ? "Already have a U-Pay account?"
-                  : "New to U-Pay?"}
+                {step === "login-email"
+                  ? "New to U-Pay?"
+                  : "Already have a U-Pay account?"}
               </span>
               <button
                 type="button"
@@ -1639,12 +1639,13 @@ export default function AuthPage() {
                   setOtp("");
                   setPinValue("");
                   setConfirmPin("");
-                  setIsLoginFlow(step === "details");
-                  setStep(step === "details" ? "login-email" : "details");
+                  const signingIn = step !== "login-email";
+                  setIsLoginFlow(signingIn);
+                  setStep(signingIn ? "login-email" : "details");
                 }}
                 disabled={loading}
               >
-                {step === "details" ? "Sign in" : "Create account"}
+                {step === "login-email" ? "Create account" : "Sign in"}
               </button>
             </div>
           )}
