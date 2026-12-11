@@ -13,7 +13,7 @@ const USER_KEY = "upay-backend-user-v1";
 const PENDING_USER_KEY = "upay-pending-backend-user-v1";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4000"
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? "https://u-pay-backend.onrender.com" : "http://localhost:4000")
 ).replace(/\/+$/, "");
 
 function readStoredValue(key) {

@@ -15,7 +15,7 @@ import { useWallet } from "../../context/WalletContext";
 import "./AuthPage.css";
 
 const API_BASE_URL = (
-  import.meta.env.VITE_API_BASE_URL || "http://localhost:4000"
+  import.meta.env.VITE_API_BASE_URL || (import.meta.env.PROD ? "https://u-pay-backend.onrender.com" : "http://localhost:4000")
 ).replace(/\/+$/, "");
 
 const DRAFT_KEY = "upay-registration-draft-v2";
